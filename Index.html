@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade A Edible Copra</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: #f5f0e8;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .card {
+    background: linear-gradient(145deg, #1a3a1a, #2d5a27);
+    border-radius: 24px;
+    max-width: 420px;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+
+  /* Header */
+  .header {
+    padding: 28px 28px 20px;
+    position: relative;
+  }
+
+  .badge {
+    display: inline-block;
+    background: #f5c518;
+    color: #1a1a1a;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+
+  .product-title {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+  }
+
+  .product-title span {
+    color: #a8d58a;
+  }
+
+  .product-sub {
+    font-size: 13px;
+    color: #c5dbb5;
+    margin-top: 6px;
+  }
+
+  /* Coconut icon area */
+  .icon-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+  }
+
+  .coconut-emoji {
+    font-size: 40px;
+  }
+
+  .origin-tag {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    padding: 6px 12px;
+    color: #fff;
+    font-size: 12px;
+  }
+  .origin-tag strong { display: block; font-size: 14px; color: #a8d58a; }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 0 28px;
+  }
+
+  /* Specs */
+  .specs {
+    padding: 20px 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .spec-item {
+    background: rgba(255,255,255,0.07);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .spec-label {
+    font-size: 10px;
+    color: #99bb88;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+
+  .spec-value {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .spec-value.highlight {
+    color: #f5c518;
+  }
+
+  /* Features */
+  .features {
+    padding: 0 28px 20px;
+  }
+
+  .features-title {
+    font-size: 11px;
+    color: #99bb88;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .feature-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .feature-tag {
+    background: rgba(168, 213, 138, 0.15);
+    border: 1px solid rgba(168, 213, 138, 0.3);
+    color: #c5dbb5;
+    font-size: 11px;
+    padding: 5px 10px;
+    border-radius: 20px;
+  }
+
+  /* Use cases */
+  .uses {
+    background: rgba(0,0,0,0.2);
+    padding: 16px 28px;
+  }
+
+  .uses-title {
+    font-size: 11px;
+    color: #99bb88;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .use-icons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .use-item {
+    text-align: center;
+    font-size: 10px;
+    color: #c5dbb5;
+  }
+
+  .use-item .icon { font-size: 22px; display: block; margin-bottom: 4px; }
+
+  /* CTA */
+  .cta {
+    padding: 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cta-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px;
+    border-radius: 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    border: none;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .cta-btn:hover { opacity: 0.85; }
+
+  .whatsapp-btn {
+    background: #25d366;
+    color: #fff;
+  }
+
+  .insta-btn {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366);
+    color: #fff;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 14px 28px;
+    background: rgba(0,0,0,0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-text {
+    font-size: 11px;
+    color: #88aa77;
+  }
+
+  .footer-cert {
+    display: flex;
+    gap: 6px;
+  }
+
+  .cert-badge {
+    background: rgba(245, 197, 24, 0.15);
+    border: 1px solid rgba(245, 197, 24, 0.3);
+    color: #f5c518;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 3px 7px;
+    border-radius: 6px;
+  }
+
+  /* Copy button */
+  .copy-section {
+    background: #f5f0e8;
+    padding: 16px 20px;
+    border-radius: 0 0 24px 24px;
+    display: none;
+  }
+
+  /* WhatsApp message preview */
+  .msg-preview {
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px 18px;
+    margin: 16px 0 0;
+    border-left: 4px solid #25d366;
+    font-size: 13px;
+    color: #333;
+    line-height: 1.7;
+    white-space: pre-wrap;
+  }
+
+  .copy-btn {
+    width: 100%;
+    margin-top: 10px;
+    background: #25d366;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .copy-btn:active { opacity: 0.8; }
+
+  .toggle-msg {
+    width: 100%;
+    background: none;
+    border: 1px dashed #aaa;
+    border-radius: 10px;
+    padding: 10px;
+    font-size: 12px;
+    color: #666;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    margin-top: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div style="width:100%; max-width:420px;">
+
+  <!-- PITCH CARD -->
+  <div class="card">
+    <div class="header">
+      <div class="badge">⭐ Grade A · Premium Quality</div>
+      <div class="product-title">Edible <span>Copra</span></div>
+      <div class="product-sub">100% Natural · Sun-Dried · Farm Fresh</div>
+      <div class="icon-row">
+        <span class="coconut-emoji">🥥</span>
+        <div class="origin-tag">
+          <strong>Karur, Tamil Nadu</strong>
+          South India Origin
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="specs">
+      <div class="spec-item">
+        <div class="spec-label">Oil Content</div>
+        <div class="spec-value highlight">62–68%</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Moisture</div>
+        <div class="spec-value highlight">≤ 6%</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">FFA Level</div>
+        <div class="spec-value">Below 3%</div>
+      </div>
+      <div class="spec-item">
+        <div class="spec-label">Availability</div>
+        <div class="spec-value">Bulk / Retail</div>
+      </div>
+    </div>
+
+    <div class="features">
+      <div class="features-title">✅ Quality Highlights</div>
+      <div class="feature-list">
+        <span class="feature-tag">Zero Mould</span>
+        <span class="feature-tag">Uniform Brown</span>
+        <span class="feature-tag">FSSAI Compliant</span>
+        <span class="feature-tag">No Foreign Matter</span>
+        <span class="feature-tag">Rich Aroma</span>
+        <span class="feature-tag">Crisp Texture</span>
+      </div>
+    </div>
+
+    <div class="uses">
+      <div class="uses-title">🍽️ Perfect For</div>
+      <div class="use-icons">
+        <div class="use-item"><span class="icon">🍬</span>Sweets</div>
+        <div class="use-item"><span class="icon">🍞</span>Bakeries</div>
+        <div class="use-item"><span class="icon">🍦</span>Ice Cream</div>
+        <div class="use-item"><span class="icon">🫙</span>Retail Packs</div>
+        <div class="use-item"><span class="icon">🌿</span>Ayurvedic</div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <a class="cta-btn whatsapp-btn" href="https://wa.me/919944814391?text=Hi%2C%20I%27m%20interested%20in%20your%20Grade%20A%20Edible%20Copra" target="_blank">
+        📲 Order on WhatsApp
+      </a>
+    </div>
+
+    <div class="footer">
+      <div class="footer-text">Wholesale & Retail Available</div>
+      <div class="footer-cert">
+        <span class="cert-badge">FSSAI</span>
+        <span class="cert-badge">Grade A</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WhatsApp Message Toggle -->
+  <button class="toggle-msg" onclick="toggleMsg()">📋 View WhatsApp Pitch Message</button>
+
+  <div id="msgBox" style="display:none; background:#fff; border-radius:16px; padding:16px; margin-top:10px; box-shadow:0 4px 20px rgba(0,0,0,0.1);">
+    <div style="font-size:12px; color:#888; margin-bottom:8px; font-family:'Poppins',sans-serif;">Copy & send to bakeries, sweet shops, traders 👇</div>
+    <div class="msg-preview" id="msgText">🥥 *Grade A Edible Copra – Premium Quality*
+📍 Karur, Tamil Nadu
+
+✅ Oil Content: 62–68%
+✅ Moisture: ≤ 6%
+✅ Zero Mould | Zero Foreign Matter
+✅ Uniform Color & Rich Aroma
+✅ FSSAI Compliant
+
+🎯 Ideal for Sweets, Bakeries, Ice Cream & Retail
+
+📦 Available in Bulk & Retail Packs
+💬 Wholesale Enquiries Welcome
+
+📲 Contact: [Your Name]
+WhatsApp: +91 9944814391</div>
+    <button class="copy-btn" onclick="copyMsg()">📋 Copy Message</button>
+  </div>
+
+</div>
+
+<script>
+  function toggleMsg() {
+    const box = document.getElementById('msgBox');
+    box.style.display = box.style.display === 'none' ? 'block' : 'none';
+  }
+
+  function copyMsg() {
+    const text = document.getElementById('msgText').innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = '✅ Copied!';
+      setTimeout(() => btn.textContent = '📋 Copy Message', 2000);
+    });
+  }
+</script>
+
+</body>
+</html>
